@@ -1,0 +1,78 @@
+/*
+ * Farmarcas Design System — tokens para Tailwind 4.
+ * Copie este arquivo para src/styles/globals.css da aplicação,
+ * as fontes para public/fonts/ e os logos para public/brand/.
+ * Guia de uso: frontend/design-system/DESIGN-SYSTEM.md
+ */
+@import "tailwindcss";
+
+@font-face { font-family: "Rubik"; src: url("/fonts/Rubik-Light.ttf") format("truetype"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "Rubik"; src: url("/fonts/Rubik-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Rubik"; src: url("/fonts/Rubik-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Rubik"; src: url("/fonts/Rubik-SemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Rubik"; src: url("/fonts/Rubik-ExtraBold.ttf") format("truetype"); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Rubik"; src: url("/fonts/Rubik-Black.ttf") format("truetype"); font-weight: 900; font-style: normal; font-display: swap; }
+
+@theme {
+  /* Fonte única da marca */
+  --font-sans: "Rubik", "Helvetica Neue", Arial, sans-serif;
+
+  /* Tokens obrigatórios do Golden Path */
+  --color-background: #ffffff;
+  --color-foreground: #050505;            /* Preto Farmarcas */
+  --color-primary: #ff5510;               /* Laranja Farmarcas */
+  --color-primary-foreground: #ffffff;
+  --color-muted: #f3f1ef;
+  --color-muted-foreground: #514e4b;
+  --color-destructive: #d92d20;
+  --color-destructive-foreground: #ffffff;
+  --color-border: #e5e2de;
+  --color-ring: #ff5510;
+  --radius-sm: 4px;                        /* controles pequenos */
+  --radius-md: 8px;                        /* botões e campos */
+  --radius-lg: 12px;                       /* cards */
+
+  /* Extensões da marca */
+  --color-primary-hover: #e44405;
+  --color-primary-active: #b93502;
+  --color-primary-subtle: #fff2ec;         /* fundo de destaque suave */
+  --color-accent-text: #b93502;            /* laranja para texto pequeno e links (contraste 5.9:1) */
+  --color-secondary: #050505;
+  --color-secondary-hover: #343231;
+  --color-secondary-foreground: #ffffff;
+  --color-subtle: #faf9f8;                 /* seções alternadas */
+  --color-border-strong: #050505;
+  --color-success: #128c4a;
+  --color-success-subtle: #e1f4e9;
+  --color-warning: #f2a100;
+  --color-warning-subtle: #fef2da;
+  --color-destructive-subtle: #fbe4e2;
+  --color-info: #1b6fe0;
+  --color-info-subtle: #e3edfc;
+  --color-scrim: rgb(5 5 5 / 0.62);
+
+  --radius-xl: 20px;                       /* diálogos */
+
+  --shadow-xs: 0 1px 2px rgb(5 5 5 / 0.06);
+  --shadow-sm: 0 2px 6px rgb(5 5 5 / 0.07);
+  --shadow-md: 0 6px 18px rgb(5 5 5 / 0.09);
+  --shadow-lg: 0 18px 40px rgb(5 5 5 / 0.12);
+  --shadow-accent: 0 8px 24px rgb(255 85 16 / 0.28);
+
+  --ease-standard: cubic-bezier(0.2, 0.6, 0.2, 1);
+}
+
+@layer base {
+  body {
+    @apply bg-background font-sans text-base leading-relaxed text-foreground antialiased;
+  }
+  h1, h2 {
+    @apply font-extrabold tracking-tight;
+  }
+  h3, h4 {
+    @apply font-semibold;
+  }
+  ::selection {
+    @apply bg-primary text-primary-foreground;
+  }
+}

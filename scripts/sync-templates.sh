@@ -30,6 +30,13 @@ for t in PRD.md FUNCIONAL.md FUNCIONAL-INDICE.md CHANGELOG.md DECISAO.md; do
   copy "documentation/templates/$t" "templates/docs/$t"
 done
 
+for f in DESIGN-SYSTEM.md globals.css; do
+  copy "frontend/design-system/$f" "templates/frontend/design-system/$f"
+done
+for f in frontend/design-system/fonts/* frontend/design-system/brand/*; do
+  copy "$f" "templates/${f}"
+done
+
 EXCLUDES="--exclude=skills --exclude=node_modules --exclude=dist --exclude=src/generated --exclude=coverage --exclude=.env"
 if [ "$MODE" = "--check" ]; then
   # Só conteúdo importa: 'c' = checksum diferente; '+++' = arquivo novo; '*deleting' = sobra no template.

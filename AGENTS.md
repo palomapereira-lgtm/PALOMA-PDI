@@ -73,7 +73,8 @@ Schema, migration e seed nascem nas skills de banco. A skill de API consome o ba
 ## Interface — React
 
 Guia: `frontend/FRONTEND.MD`  
-Contexto extra: `frontend/README.md`
+Contexto extra: `frontend/README.md`  
+Design System (visual padrão Farmarcas): `frontend/design-system/DESIGN-SYSTEM.md`
 
 Abra este contexto ao criar ou alterar tela, componente, página, hook, estado ou visual.
 
@@ -82,7 +83,7 @@ Abra este contexto ao criar ou alterar tela, componente, página, hook, estado o
 | Estrutura, componente, página, hook, estado, props, acessibilidade | `frontend/react/skills/component-development/SKILL.md` | Criar ou alterar página, feature, componente ou hook; extrair JSX; colocar dados ou regra na UI | O pedido for só cor, espaçamento, `className` ou variante visual |
 | Tailwind, token, `className`, variante, primitivo visual | `frontend/react/skills/styling-tailwind/SKILL.md` | Escrever classe, cor, espaçamento, tipografia ou primitivo em `components/ui` | O pedido for só estrutura, estado ou dados, sem mudança visual |
 
-Tela ou componente novo: leia `component-development` e, em seguida, `styling-tailwind`.
+Tela ou componente novo: leia `component-development` e, em seguida, `styling-tailwind`. Toda interface nova usa o Design System Farmarcas: copie `globals.css`, `fonts/` e `brand/` de `templates/frontend/design-system` para a aplicação.
 
 ## API — Backend
 
