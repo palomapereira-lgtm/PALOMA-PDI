@@ -34,7 +34,7 @@ export function FormEntrarFarmaceutico() {
               {erro}
             </p>
           )}
-          <Button type="submit" className="w-full" disabled={isEnviando}>
+          <Button type="submit" className="w-full" disabled={isEnviando} aria-busy={isEnviando}>
             Entrar
           </Button>
         </form>
