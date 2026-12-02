@@ -56,7 +56,7 @@ Dar à farmácia um app simples para o ciclo completo do exame — o paciente ag
 | App v1 igual ao protótipo do Lovable (conta, agendamento, agenda, resultado, pacientes, painel, divulgar, declaração) | Planejada | [funcional/](funcional/README.md) — módulos criados na entrega | `specs/001-paridade-lovable/` |
 
 ## 8. Perguntas em aberto
-- [ ] Nome nas telas: "Radar Saúde" (como hoje) ou "Atenção Farmacêutica"?
+- [x] Nome nas telas: continua "Radar Saúde" (decidido em 02/12/2026).
 - [ ] Lista de ajustes do Pedido C (testes da v1).
 - [ ] Texto de orientação de preparo e preço fictício validados com farmacêutico.
 - [ ] Logo da bandeira na versão 209×81 px e versão grande (SVG ou PNG ≥ 600 px) para o cartaz.

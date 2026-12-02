@@ -172,4 +172,4 @@ O gerente vê o **Painel** com os números do período e usa a tela **Divulgar**
 - **Decisão**: o login (que hoje depende do serviço do Lovable) passa a ser feito pelo próprio app. **Por quê**: o Golden Path ainda não tem um padrão de login; quando a empresa definir um (ex.: o provedor de identidade da Farmarcas), o app troca essa peça sem mudar as telas.
 - **Decisão**: a publicação na AWS (homologação/produção) não faz parte desta etapa; aqui o objetivo é o app completo rodando localmente e no GitHub privado. **Por quê**: o Golden Path ainda não cobre publicação fora da máquina local, e as perguntas ao time de tecnologia (§11 do handoff) continuam abertas.
 - O app no Lovable continua no ar até a Paloma pedir para desligar.
-- [NEEDS CLARIFICATION: Nas telas, o nome do app continua **"Radar Saúde"** (como no Lovable) ou passa a ser **"Atenção Farmacêutica"**? Enquanto não houver resposta, mantenho "Radar Saúde" nas telas e "Atenção Farmacêutica" como nome do projeto.]
+- **Nome nas telas**: continua **"Radar Saúde"**; "Atenção Farmacêutica" é o nome do projeto (resposta da Paloma em 02/12/2026).
