@@ -4,7 +4,7 @@ import { Dialog } from "@/components/ui/Dialog";
 import { Comprovante } from "@/features/comprovante";
 import { useFichaPaciente } from "../hooks/useFichaPaciente";
 import { CabecalhoFicha } from "./CabecalhoFicha";
-import { ErroAoCarregar } from "./ErroAoCarregar";
+import { ErroAoCarregar } from "@/components/ui/ErroAoCarregar";
 import { GraficoEvolucao } from "./GraficoEvolucao";
 import { ItemHistorico } from "./ItemHistorico";
 import { ProximosAgendamentos } from "./ProximosAgendamentos";

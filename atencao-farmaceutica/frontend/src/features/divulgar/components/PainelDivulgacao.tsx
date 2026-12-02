@@ -4,7 +4,7 @@ import { Card } from "@/components/ui/Card";
 import { Carregando } from "@/components/ui/Carregando";
 import { useDivulgar } from "../hooks/useDivulgar";
 import { Cartaz } from "./Cartaz";
-import { ErroAoCarregar } from "./ErroAoCarregar";
+import { ErroAoCarregar } from "@/components/ui/ErroAoCarregar";
 
 /** Tela Divulgar: link, texto pronto, imprimir cartaz, baixar QR Code e a prévia do cartaz. */
 export function PainelDivulgacao() {

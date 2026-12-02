@@ -2,7 +2,7 @@ import { Card } from "@/components/ui/Card";
 import { Carregando } from "@/components/ui/Carregando";
 import { usePainel } from "../hooks/usePainel";
 import { CartoesPainel } from "./CartoesPainel";
-import { ErroAoCarregar } from "./ErroAoCarregar";
+import { ErroAoCarregar } from "@/components/ui/ErroAoCarregar";
 import { FiltroPeriodo } from "./FiltroPeriodo";
 import { GraficoExames } from "./GraficoExames";
 

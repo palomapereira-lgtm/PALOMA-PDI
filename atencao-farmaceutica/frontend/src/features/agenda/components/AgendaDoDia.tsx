@@ -4,7 +4,7 @@ import { Dialog } from "@/components/ui/Dialog";
 import { diaSemanaLongo } from "@/lib/formato";
 import { useAgenda } from "../hooks/useAgenda";
 import { ContadoresDia } from "./ContadoresDia";
-import { ErroAoCarregar } from "./ErroAoCarregar";
+import { ErroAoCarregar } from "@/components/ui/ErroAoCarregar";
 import { GradeHorarios } from "./GradeHorarios";
 import { NavegacaoDia } from "./NavegacaoDia";
 

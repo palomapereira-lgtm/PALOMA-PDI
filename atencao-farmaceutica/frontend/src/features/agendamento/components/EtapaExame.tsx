@@ -3,7 +3,7 @@ import { Carregando } from "@/components/ui/Carregando";
 import { cn } from "@/lib/cn";
 import { formatarMoeda } from "@/lib/formato";
 import type { ExameAgendavel } from "../types";
-import { FalhaAoCarregar } from "./FalhaAoCarregar";
+import { ErroAoCarregar } from "@/components/ui/ErroAoCarregar";
 
 type EtapaExameProps = {
   exames: ExameAgendavel[] | null;
@@ -18,7 +18,7 @@ type EtapaExameProps = {
 export function EtapaExame({ exames, isLoading, error, exameId, onTentarDeNovo, onEscolher }: EtapaExameProps) {
   function renderizarLista() {
     if (isLoading) return <Carregando />;
-    if (error) return <FalhaAoCarregar mensagem={error} onTentarDeNovo={onTentarDeNovo} />;
+    if (error) return <ErroAoCarregar mensagem={error} onTentarDeNovo={onTentarDeNovo} />;
     if (!exames || exames.length === 0) {
       return <p className="text-body-sm text-muted-foreground">Nenhum exame disponível no momento.</p>;
     }

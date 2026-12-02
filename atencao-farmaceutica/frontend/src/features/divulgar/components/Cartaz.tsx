@@ -16,7 +16,7 @@ type CartazProps = {
 export function Cartaz({ loja, exames, link, qrCode }: CartazProps) {
   return (
     <Card data-imprimir className="flex min-w-0 flex-col items-center gap-5 p-6 text-center sm:p-8">
-      <LogoBandeira nome={loja.bandeira.nome} logoUrl={loja.bandeira.logoUrl} size="lg" className="h-16 text-h3" />
+      <LogoBandeira nome={loja.bandeira.nome} logoUrl={loja.bandeira.logoUrl} size="lg" className="text-h3" />
       <span className="text-body font-medium text-muted-foreground">{loja.nome}</span>
       <h2 className="text-h1 text-foreground">Agende seus exames pelo celular</h2>
       <p className="text-body text-muted-foreground">Aponte a câmera para o código</p>

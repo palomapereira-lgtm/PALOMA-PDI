@@ -1,7 +1,7 @@
 import { api } from "@/lib/api";
 import type { ResultadoResumo } from "@/features/resultados";
 import type { DadosInicio, ExameDisponivel, ProximoAgendamento } from "../types";
-import { useConsultaApi } from "./useConsultaApi";
+import { useConsultaApi } from "@/hooks/useConsultaApi";
 
 type Lista<T> = { data: T[] };
 

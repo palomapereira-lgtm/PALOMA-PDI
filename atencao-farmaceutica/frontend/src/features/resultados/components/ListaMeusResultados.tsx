@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { Carregando } from "@/components/ui/Carregando";
 import { Declaracao } from "@/features/comprovante";
 import { useMeusResultados } from "../hooks/useMeusResultados";
-import { FalhaAoCarregar } from "./FalhaAoCarregar";
+import { ErroAoCarregar } from "@/components/ui/ErroAoCarregar";
 import { ResultadoItem } from "./ResultadoItem";
 
 /** Histórico completo de resultados, cada um com o botão "Ver comprovante". */
@@ -13,7 +13,7 @@ export function ListaMeusResultados() {
   const [comprovanteAberto, setComprovanteAberto] = useState<string | null>(null);
 
   if (isLoading) return <Carregando />;
-  if (error) return <FalhaAoCarregar mensagem={error} onTentarDeNovo={recarregar} />;
+  if (error) return <ErroAoCarregar mensagem={error} onTentarDeNovo={recarregar} />;
   if (!data || data.length === 0) {
     return <p className="text-body-sm text-muted-foreground">Seus resultados aparecem aqui depois do exame.</p>;
   }

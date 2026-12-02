@@ -4,7 +4,7 @@
 
 **Criada em**: 2026-12-02
 
-**Status**: Rascunho — aguardando aprovação da Paloma
+**Status**: Aprovada (02/12/2026) e implementada
 
 **Pedido**: "Começar um novo projeto no Golden Path, o Atenção Farmacêutica, com base no projeto do Lovable (Radar Saúde). Depois vamos dar andamento às melhorias por aqui."
 

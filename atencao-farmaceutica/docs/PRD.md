@@ -1,9 +1,9 @@
 # PRD — Atenção Farmacêutica (app Radar Saúde)
 
-> **Status**: Rascunho
+> **Status**: Em evolução
 > **Responsável**: Paloma Pereira (PO Sênior, Farmarcas)
 > **Última revisão**: 2026-12-02
-> **Versão do produto**: 0.0.0 (nada publicado ainda neste repositório; o protótipo segue no Lovable)
+> **Versão do produto**: 0.1.0 (rodando no ambiente local com dados fictícios; o protótipo segue no Lovable)
 
 ## 1. Problema
 A farmácia oferece exames rápidos (como o TSH, da tireoide), mas o agendamento, o registro do resultado e o acompanhamento do paciente acontecem de forma solta: o paciente não tem onde marcar horário nem ver seu histórico, e o dono da loja não enxerga quanto o serviço gera. Além disso, a RDC 786/2023 exige avisos e uma declaração do serviço farmacêutico para cada atendimento.
@@ -53,7 +53,13 @@ Dar à farmácia um app simples para o ciclo completo do exame — o paciente ag
 ## 7. Funcionalidades
 | Funcionalidade | Status | Documento funcional | Spec |
 |---|---|---|---|
-| App v1 igual ao protótipo do Lovable (conta, agendamento, agenda, resultado, pacientes, painel, divulgar, declaração) | Planejada | [funcional/](funcional/README.md) — módulos criados na entrega | `specs/001-paridade-lovable/` |
+| Conta e acesso | No ar (local) | [funcional/conta-e-acesso.md](funcional/conta-e-acesso.md) | `specs/001-paridade-lovable/` |
+| Início e agendamento | No ar (local) | [funcional/agendamento.md](funcional/agendamento.md) | `specs/001-paridade-lovable/` |
+| Agenda e registro de resultado | No ar (local) | [funcional/agenda-e-atendimento.md](funcional/agenda-e-atendimento.md) | `specs/001-paridade-lovable/` |
+| Meus resultados e Declaração | No ar (local) | [funcional/resultados-e-declaracao.md](funcional/resultados-e-declaracao.md) | `specs/001-paridade-lovable/` |
+| Pacientes e ficha | No ar (local) | [funcional/pacientes.md](funcional/pacientes.md) | `specs/001-paridade-lovable/` |
+| Painel | No ar (local) | [funcional/painel.md](funcional/painel.md) | `specs/001-paridade-lovable/` |
+| Divulgar | No ar (local) | [funcional/divulgar.md](funcional/divulgar.md) | `specs/001-paridade-lovable/` |
 
 ## 8. Perguntas em aberto
 - [x] Nome nas telas: continua "Radar Saúde" (decidido em 02/12/2026).

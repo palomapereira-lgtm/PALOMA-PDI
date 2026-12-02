@@ -1,7 +1,7 @@
 import { Search } from "lucide-react";
 import { Carregando } from "@/components/ui/Carregando";
 import { usePacientes } from "../hooks/usePacientes";
-import { ErroAoCarregar } from "./ErroAoCarregar";
+import { ErroAoCarregar } from "@/components/ui/ErroAoCarregar";
 import { ItemPaciente } from "./ItemPaciente";
 
 /** Campo "Buscar por nome ou CPF" e a lista de pacientes ordenada por nome. */

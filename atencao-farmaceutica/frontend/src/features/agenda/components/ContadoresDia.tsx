@@ -15,8 +15,8 @@ export function ContadoresDia({ contadores }: ContadoresDiaProps) {
   return (
     <dl className="grid grid-cols-3 gap-3">
       {itens.map(({ rotulo, valor }) => (
-        <Card key={rotulo} className="flex min-w-0 flex-col gap-1 p-4">
-          <dt className="text-label text-muted-foreground">{rotulo}</dt>
+        <Card key={rotulo} className="flex min-w-0 flex-col gap-1 p-3 sm:p-4">
+          <dt className="text-label break-words text-muted-foreground">{rotulo}</dt>
           <dd className="text-h2 text-foreground">{valor ?? "…"}</dd>
         </Card>
       ))}

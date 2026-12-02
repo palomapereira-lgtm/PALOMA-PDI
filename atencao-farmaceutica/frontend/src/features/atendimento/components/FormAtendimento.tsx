@@ -7,7 +7,7 @@ import { useFormAtendimento, type OrigemAtendimento } from "../hooks/useFormAten
 import { CampoExame } from "./CampoExame";
 import { CampoObservacao } from "./CampoObservacao";
 import { CampoResultado } from "./CampoResultado";
-import { ErroAoCarregar } from "./ErroAoCarregar";
+import { ErroAoCarregar } from "@/components/ui/ErroAoCarregar";
 
 type FormAtendimentoProps = OrigemAtendimento & {
   onVoltar: () => void;

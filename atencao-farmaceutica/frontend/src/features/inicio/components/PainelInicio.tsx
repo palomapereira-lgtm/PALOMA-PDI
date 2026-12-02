@@ -1,7 +1,7 @@
 import { Carregando } from "@/components/ui/Carregando";
 import { enderecoDaLoja, useLojaAtual } from "@/features/loja";
 import { useInicio } from "../hooks/useInicio";
-import { FalhaAoCarregar } from "./FalhaAoCarregar";
+import { ErroAoCarregar } from "@/components/ui/ErroAoCarregar";
 import { InicioCelular } from "./InicioCelular";
 import { InicioComputador } from "./InicioComputador";
 
@@ -10,7 +10,7 @@ export function PainelInicio() {
   const { data, isLoading, error, recarregar } = useInicio();
   const { loja } = useLojaAtual();
 
-  if (error) return <FalhaAoCarregar mensagem={error} onTentarDeNovo={recarregar} />;
+  if (error) return <ErroAoCarregar mensagem={error} onTentarDeNovo={recarregar} />;
   if (isLoading || !data) return <Carregando />;
 
   const unidade = loja?.nome ?? "";

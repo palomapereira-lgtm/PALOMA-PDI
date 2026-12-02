@@ -1,6 +1,6 @@
 import { api } from "@/lib/api";
 import type { DadosComprovante, OrigemComprovante } from "../types";
-import { useConsultaApi } from "./useConsultaApi";
+import { useConsultaApi } from "@/hooks/useConsultaApi";
 
 const PREFIXO: Record<OrigemComprovante, string> = {
   paciente: "/me/atendimentos",

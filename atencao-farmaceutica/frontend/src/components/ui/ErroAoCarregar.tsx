@@ -1,13 +1,13 @@
 import { RotateCw } from "lucide-react";
-import { Button } from "@/components/ui/Button";
+import { Button } from "./Button";
 
-type FalhaAoCarregarProps = {
+type ErroAoCarregarProps = {
   mensagem: string;
   onTentarDeNovo: () => void;
 };
 
-/** Erro de carregamento com a ação de tentar de novo. */
-export function FalhaAoCarregar({ mensagem, onTentarDeNovo }: FalhaAoCarregarProps) {
+/** Erro ao carregar dados, com a ação de tentar de novo (estado "erro" das features). */
+export function ErroAoCarregar({ mensagem, onTentarDeNovo }: ErroAoCarregarProps) {
   return (
     <div role="alert" className="flex flex-col items-start gap-3 rounded-md bg-warning px-4 py-3">
       <p className="text-body-sm text-warning-foreground">{mensagem}</p>

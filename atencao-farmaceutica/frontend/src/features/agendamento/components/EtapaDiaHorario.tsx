@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/Button";
 import { Carregando } from "@/components/ui/Carregando";
 import type { DiaDisponivel } from "../types";
-import { FalhaAoCarregar } from "./FalhaAoCarregar";
+import { ErroAoCarregar } from "@/components/ui/ErroAoCarregar";
 import { GradeHorarios } from "./GradeHorarios";
 import { SeletorDia } from "./SeletorDia";
 
@@ -34,8 +34,8 @@ export function EtapaDiaHorario({
   onContinuar,
 }: EtapaDiaHorarioProps) {
   function renderizarHorarios() {
-    if (dias.error) return <FalhaAoCarregar mensagem={dias.error} onTentarDeNovo={dias.recarregar} />;
-    if (horarios.error) return <FalhaAoCarregar mensagem={horarios.error} onTentarDeNovo={horarios.recarregar} />;
+    if (dias.error) return <ErroAoCarregar mensagem={dias.error} onTentarDeNovo={dias.recarregar} />;
+    if (horarios.error) return <ErroAoCarregar mensagem={horarios.error} onTentarDeNovo={horarios.recarregar} />;
     if (dias.isLoading || horarios.isLoading || !horarios.data) return <Carregando texto="Carregando horários…" />;
     if (horarios.data.length === 0) {
       return <p className="text-body-sm text-muted-foreground">Não há horários livres neste dia.</p>;

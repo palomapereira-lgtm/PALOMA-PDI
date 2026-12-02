@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ApiError, api } from "@/lib/api";
 import type { AgendamentoCriado, DiaDisponivel, Etapa, ExameAgendavel } from "../types";
-import { useConsultaApi } from "./useConsultaApi";
+import { useConsultaApi } from "@/hooks/useConsultaApi";
 
 type Lista<T> = { data: T[] };
 
