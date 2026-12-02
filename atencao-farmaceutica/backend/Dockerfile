@@ -1,5 +1,5 @@
 # Alvo `dev`: usado pelo Compose local (hot reload, código por bind mount).
-FROM node:22-alpine AS dev
+FROM docker.io/library/node:22-alpine AS dev
 WORKDIR /app
 COPY package.json package-lock.json ./
 COPY prisma ./prisma
@@ -10,7 +10,7 @@ EXPOSE 4000
 CMD ["sh", "docker/dev-entrypoint.sh"]
 
 # Estágios abaixo: imagem de produção (último estágio = padrão de `docker build`).
-FROM node:22-alpine AS build
+FROM docker.io/library/node:22-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 COPY prisma ./prisma
@@ -19,7 +19,7 @@ RUN npm ci
 COPY src ./src
 RUN npx prisma generate && npm run build
 
-FROM node:22-alpine AS runtime
+FROM docker.io/library/node:22-alpine AS runtime
 ENV NODE_ENV=production
 WORKDIR /app
 COPY package.json package-lock.json ./

@@ -1,0 +1,3 @@
+# Scripts dos containers precisam de fim de linha LF, mesmo baixados no Windows.
+*.sh text eol=lf
+Dockerfile text eol=lf
