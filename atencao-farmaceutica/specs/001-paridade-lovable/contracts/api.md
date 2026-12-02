@@ -1,6 +1,6 @@
 # Contrato da API — 001 paridade com o Lovable
 
-Base `/api/v1`. JSON. Erros sempre `{ "error": { "code", "message", "details" } }` com `message` em português pronto para a tela. Instantes em ISO 8601 UTC; datas de agenda `AAAA-MM-DD` e horas `HH:mm` no horário de Brasília; decimais como string (`"40.00"`). Listagens paginadas com `?page=&pageSize=` → `{ data, page, pageSize, total }`. Sessão por cookie `HttpOnly` (`research.md` R4). Também: `GET /health`, `GET /health/ready`.
+Base `/api/v1`. JSON. Erros sempre `{ "error": { "code", "message", "details" } }` com `message` em português pronto para a tela. Instantes em ISO 8601 UTC; datas de agenda `AAAA-MM-DD` e horas `HH:mm` no horário de Brasília; decimais como string (`"40.00"`). Listagens paginadas com `?page=&pageSize=` → `{ data, meta: { page, pageSize, total } }` (padrão do esqueleto do Golden Path); listas curtas sem paginação → `{ data }`. Sessão por cookie `HttpOnly` (`research.md` R4). Também: `GET /health`, `GET /health/ready`.
 
 Legenda de acesso: **público**, **paciente** (só os próprios dados, id vem da sessão), **farmacêutico**.
 
@@ -8,10 +8,10 @@ Legenda de acesso: **público**, **paciente** (só os próprios dados, id vem da
 
 | Método e caminho | Acesso | O que faz | Erros principais |
 |---|---|---|---|
-| `POST /auth/paciente/entrar` `{cpf, senha}` | público | cria sessão do paciente | 401 `CREDENCIAIS_INVALIDAS` "CPF ou senha inválidos"; 429 `MUITAS_TENTATIVAS` |
+| `POST /auth/paciente/entrar` `{cpf, senha}` | público | cria sessão do paciente (204 + cookie) | 401 `CREDENCIAIS_INVALIDAS` "CPF ou senha inválidos"; 429 `MUITAS_TENTATIVAS` |
 | `POST /auth/farmaceutico/entrar` `{email, senha}` | público | cria sessão do farmacêutico | 401 "E-mail ou senha inválidos" |
 | `POST /auth/sair` | logado | apaga a sessão | — |
-| `GET /auth/eu` | logado | `{ papel, nome }` (+ `pacienteId` só para uso interno da tela) | 401 `NAO_AUTENTICADO` |
+| `GET /auth/eu` | logado | `{ papel, nome }` | 401 `NAO_AUTENTICADO` |
 | `POST /contas` `{nome, cpf, nascimento, celular, senha, codigo}` | público | cria a conta do paciente (FR-002/003) e já abre a sessão | 422 com a mensagem exata do inventário §2.3 (CPF inválido, celular inválido, código inválido, data não confere); 409 "Este CPF já tem conta. Entre com sua senha." |
 
 ## Público (sem login)
@@ -57,3 +57,7 @@ Legenda de acesso: **público**, **paciente** (só os próprios dados, id vem da
 - Data `AAAA-MM-DD` válida; hora `HH:mm`.
 - Resultado: número; faixa e casas decimais conferidas no service contra o exame.
 - Observação ≤ 500; senha 6–72; nome 3–120.
+
+## Proteção de envio
+
+Todo `POST` em `/api/v1` precisa de `Content-Type: application/json` (senão 415 `TIPO_NAO_SUPORTADO`) — research.md R4.

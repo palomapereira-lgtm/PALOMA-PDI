@@ -74,7 +74,7 @@ Tabela técnica (sem soft delete; linhas apagadas ao sair ou ao vencer).
 | paciente_id | uuid → pacientes | obrigatório |
 | exame_id | uuid → exames | obrigatório |
 | data | date | dia no horário de Brasília |
-| hora | time | 08:00–17:30, minutos 00 ou 30 (`CHECK`) |
+| hora | char(5) `HH:mm` | 08:00–17:30, minutos 00 ou 30 (`CHECK`); texto para comparar sem fuso |
 | status | status_agendamento | padrão `agendado` |
 
 Índices:
