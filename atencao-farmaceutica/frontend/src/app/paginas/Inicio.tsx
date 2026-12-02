@@ -1,5 +1,7 @@
-import { PaginaProvisoria } from "../PaginaProvisoria";
+import { PainelInicio } from "@/features/inicio";
+import { useTituloPagina } from "@/hooks/useTituloPagina";
 
 export function Inicio() {
-  return <PaginaProvisoria titulo="Início" />;
+  useTituloPagina("Início");
+  return <PainelInicio />;
 }
