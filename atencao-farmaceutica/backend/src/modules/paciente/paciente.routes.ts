@@ -6,6 +6,7 @@ import { NotFoundError } from '../../shared/errors/not-found-error.js';
 import { readValidated, validate } from '../../shared/middlewares/validate.js';
 import { dataSchema, horaSchema, requisicao } from '../../shared/schemas.js';
 import { agendamentosService } from '../agendamentos/agendamentos.service.js';
+import { atendimentosPacienteRouter } from '../atendimentos/atendimentos.routes.js';
 import { examesPacienteRouter } from '../exames/exames.routes.js';
 
 const horariosRequest = requisicao({
@@ -38,6 +39,7 @@ export const pacienteRouter = () => {
   });
 
   router.use('/exames', examesPacienteRouter());
+  router.use('/atendimentos', atendimentosPacienteRouter());
 
   router.get('/dias-disponiveis', validate(diasRequest), async (_req, res) => {
     res.json({ data: await agendamentosService.diasDisponiveis() });

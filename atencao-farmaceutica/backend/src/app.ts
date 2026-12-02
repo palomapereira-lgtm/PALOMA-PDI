@@ -6,11 +6,15 @@ import { logger } from './shared/logger.js';
 import { errorHandler } from './shared/middlewares/error-handler.js';
 import { exigirJson } from './shared/middlewares/exigir-json.js';
 import { requestId } from './shared/middlewares/request-id.js';
+import { agendaRouter } from './modules/agendamentos/agenda.routes.js';
+import { atendimentosFarmaciaRouter } from './modules/atendimentos/atendimentos.routes.js';
 import { authRouter } from './modules/auth/auth.routes.js';
 import { contasRouter } from './modules/contas/contas.routes.js';
 import { examesFarmaciaRouter } from './modules/exames/exames.routes.js';
 import { lojaFarmaciaRouter, lojaPublicaRouter } from './modules/loja/loja.routes.js';
 import { pacienteRouter } from './modules/paciente/paciente.routes.js';
+import { pacientesRouter } from './modules/pacientes/pacientes.routes.js';
+import { painelRouter } from './modules/painel/painel.routes.js';
 
 export const createApp = () => {
   const app = express();
@@ -52,6 +56,10 @@ export const createApp = () => {
   api.use('/me', pacienteRouter());
   api.use('/farmacia/loja', lojaFarmaciaRouter());
   api.use('/farmacia/exames', examesFarmaciaRouter());
+  api.use('/farmacia/pacientes', pacientesRouter());
+  api.use('/farmacia/atendimentos', atendimentosFarmaciaRouter());
+  api.use('/farmacia/painel', painelRouter());
+  api.use('/farmacia', agendaRouter());
   app.use('/api/v1', api);
 
   app.use((_req, res) => {
