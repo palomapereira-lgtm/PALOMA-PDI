@@ -1,0 +1,190 @@
+generator client {
+  provider             = "prisma-client"
+  output               = "../src/generated/prisma"
+  moduleFormat         = "esm"
+  importFileExtension  = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// Decisões (specs/001-paridade-lovable/research.md):
+// - PK UUIDv7 gerada pela aplicação: ids aparecem nos endereços das telas (R6).
+// - Exclusão lógica (deleted_at) nas tabelas de domínio; `sessoes` é técnica.
+// - Índices únicos parciais, CHECKs e collation pt_br vivem no SQL da migration
+//   (o Prisma não os declara no schema).
+
+enum PapelUsuario {
+  farmaceutico
+  paciente
+
+  @@map("papel_usuario")
+}
+
+enum StatusAgendamento {
+  agendado
+  realizado
+  nao_compareceu
+  cancelado
+
+  @@map("status_agendamento")
+}
+
+model Bandeira {
+  id          String    @id @default(uuid(7)) @db.Uuid
+  nome        String
+  logoArquivo String?   @map("logo_arquivo")
+  deletedAt   DateTime? @map("deleted_at") @db.Timestamptz(3)
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  lojas Loja[]
+
+  @@map("bandeiras")
+}
+
+model Loja {
+  id             String    @id @default(uuid(7)) @db.Uuid
+  bandeiraId     String    @map("bandeira_id") @db.Uuid
+  nome           String
+  endereco       String
+  cidade         String
+  uf             String    @db.Char(2)
+  codigoCadastro String?   @map("codigo_cadastro")
+  deletedAt      DateTime? @map("deleted_at") @db.Timestamptz(3)
+  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  bandeira     Bandeira      @relation(fields: [bandeiraId], references: [id])
+  pacientes    Paciente[]
+  agendamentos Agendamento[]
+  atendimentos Atendimento[]
+
+  @@index([bandeiraId])
+  @@map("lojas")
+}
+
+model Exame {
+  id            String    @id @default(uuid(7)) @db.Uuid
+  nome          String
+  categoria     String
+  descricao     String?
+  unidade       String
+  casasDecimais Int       @map("casas_decimais") @db.SmallInt
+  faixaMin      Decimal   @map("faixa_min") @db.Decimal(12, 4)
+  faixaMax      Decimal   @map("faixa_max") @db.Decimal(12, 4)
+  precoPadrao   Decimal   @map("preco_padrao") @db.Decimal(10, 2)
+  seloPreparo   String?   @map("selo_preparo")
+  orientacao    String?
+  ativo         Boolean   @default(true)
+  deletedAt     DateTime? @map("deleted_at") @db.Timestamptz(3)
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt     DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  agendamentos Agendamento[]
+  atendimentos Atendimento[]
+
+  @@map("exames")
+}
+
+model Usuario {
+  id        String       @id @default(uuid(7)) @db.Uuid
+  papel     PapelUsuario
+  nome      String
+  email     String?
+  cpf       String?      @db.Char(11)
+  senhaHash String       @map("senha_hash")
+  deletedAt DateTime?    @map("deleted_at") @db.Timestamptz(3)
+  createdAt DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime     @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  sessoes      Sessao[]
+  paciente     Paciente?
+  atendimentos Atendimento[]
+
+  @@map("usuarios")
+}
+
+model Sessao {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  usuarioId String   @map("usuario_id") @db.Uuid
+  tokenHash String   @unique @map("token_hash")
+  expiraEm  DateTime @map("expira_em") @db.Timestamptz(3)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  usuario Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+  @@index([usuarioId])
+  @@map("sessoes")
+}
+
+model Paciente {
+  id         String    @id @default(uuid(7)) @db.Uuid
+  lojaId     String    @map("loja_id") @db.Uuid
+  usuarioId  String?   @unique @map("usuario_id") @db.Uuid
+  nome       String
+  cpf        String    @db.Char(11)
+  nascimento DateTime  @db.Date
+  celular    String?
+  cronico    Boolean   @default(false)
+  deletedAt  DateTime? @map("deleted_at") @db.Timestamptz(3)
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt  DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  loja         Loja          @relation(fields: [lojaId], references: [id])
+  usuario      Usuario?      @relation(fields: [usuarioId], references: [id])
+  agendamentos Agendamento[]
+  atendimentos Atendimento[]
+
+  @@index([lojaId])
+  @@map("pacientes")
+}
+
+model Agendamento {
+  id         String            @id @default(uuid(7)) @db.Uuid
+  lojaId     String            @map("loja_id") @db.Uuid
+  pacienteId String            @map("paciente_id") @db.Uuid
+  exameId    String            @map("exame_id") @db.Uuid
+  data       DateTime          @db.Date
+  hora       String            @db.Char(5)
+  status     StatusAgendamento @default(agendado)
+  deletedAt  DateTime?         @map("deleted_at") @db.Timestamptz(3)
+  createdAt  DateTime          @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt  DateTime          @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  loja        Loja         @relation(fields: [lojaId], references: [id])
+  paciente    Paciente     @relation(fields: [pacienteId], references: [id])
+  exame       Exame        @relation(fields: [exameId], references: [id])
+  atendimentos Atendimento[]
+
+  @@index([lojaId, data])
+  @@index([pacienteId])
+  @@map("agendamentos")
+}
+
+model Atendimento {
+  id             String    @id @default(uuid(7)) @db.Uuid
+  lojaId         String    @map("loja_id") @db.Uuid
+  pacienteId     String    @map("paciente_id") @db.Uuid
+  exameId        String    @map("exame_id") @db.Uuid
+  agendamentoId  String?   @map("agendamento_id") @db.Uuid
+  farmaceuticoId String    @map("farmaceutico_id") @db.Uuid
+  valorResultado Decimal   @map("valor_resultado") @db.Decimal(12, 4)
+  realizadoEm    DateTime  @map("realizado_em") @db.Timestamptz(3)
+  valorCobrado   Decimal   @map("valor_cobrado") @db.Decimal(10, 2)
+  observacao     String?
+  deletedAt      DateTime? @map("deleted_at") @db.Timestamptz(3)
+  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  loja         Loja         @relation(fields: [lojaId], references: [id])
+  paciente     Paciente     @relation(fields: [pacienteId], references: [id])
+  exame        Exame        @relation(fields: [exameId], references: [id])
+  agendamento  Agendamento? @relation(fields: [agendamentoId], references: [id])
+  farmaceutico Usuario      @relation(fields: [farmaceuticoId], references: [id])
+
+  @@index([pacienteId])
+  @@index([lojaId, realizadoEm])
+  @@map("atendimentos")
+}
