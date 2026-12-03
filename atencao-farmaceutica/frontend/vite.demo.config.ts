@@ -14,7 +14,7 @@ export default defineConfig({
     alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
   },
   define: {
-    // Garante o modo demonstração mesmo se a variável de ambiente não chegar.
+    // Liga o modo demonstração (VITE_DEMO=true) sem depender de variável de ambiente (funciona em qualquer sistema).
     "import.meta.env.VITE_DEMO": JSON.stringify("true"),
   },
   base: "./",
