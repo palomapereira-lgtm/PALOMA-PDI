@@ -4,7 +4,7 @@
 
 **Criada em**: 2026-12-03
 
-**Status**: Rascunho — aguardando aprovação da Paloma
+**Status**: Aprovada (03/12/2026)
 
 **Pedido** (revisão com a gerente): "Cuidado especial com a experiência do usuário, com uma skill de UX e UI e uma tela mais atrativa nos elementos principais. Na visão do usuário: agendamento mais destacado; o 'big number' que mostra a ordem do processo de outra maneira e menos destacado; indicadores de referência do exame (ex.: TSH abaixo ou acima da referência); mais exames, como glicose e vitamina D. Depois evoluímos a visão do farmacêutico."
 
@@ -133,5 +133,5 @@ As telas do paciente (Entrar, Início, Agendar, Meus resultados) ganham acabamen
 - **Decisão**: o guia de UX/UI fica dentro da pasta do app (`docs/ux/`) e o arquivo de instruções do projeto passa a mandar o Claude seguir esse guia sempre que mexer em tela. **Por quê**: as regras do Golden Path não podem ser alteradas para atender um projeto, e o guia vale só para este app.
 - **Decisão**: a identidade visual continua a do CRM Radar (cores, fonte Inter); o acabamento melhora dentro dela. **Por quê**: mantém a cara do produto e da empresa.
 - Área da farmácia: fica para a próxima spec, que vai usar o mesmo guia de UX/UI.
-- [NEEDS CLARIFICATION: Os valores de referência acima podem ficar como estão nesta versão de teste, ou você prefere validar com um farmacêutico antes de eu construir?]
-- [NEEDS CLARIFICATION: Na Vitamina D, usamos a faixa 30 a 100 ng/mL (grupos de risco) ou a partir de 20 ng/mL (população geral)?]
+- Valores de referência: ficam como acima nesta versão de teste (resposta da Paloma, 03/12/2026); validação com farmacêutico continua pendente no PRD.
+- Vitamina D: faixa 30 a 100 ng/mL (resposta da Paloma, 03/12/2026).
