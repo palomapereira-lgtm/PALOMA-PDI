@@ -28,7 +28,7 @@ describe('isolamento entre pacientes', () => {
       where: { id: { in: resultados.body.data.map((r: { id: string }) => r.id) } },
     });
 
-    expect(resultados.body.data.length).toBe(3);
+    expect(resultados.body.data.length).toBe(4); // 3 TSH + 1 glicemia (spec 002)
     expect(deles.every((a) => a.pacienteId === idDaAna)).toBe(true);
     for (const a of agendamentos.body.data as { id: string }[]) {
       expect((await prisma.agendamento.findUnique({ where: { id: a.id } }))?.pacienteId).toBe(
@@ -44,6 +44,23 @@ describe('isolamento entre pacientes', () => {
     expect((await ana.get(`/api/v1/farmacia/pacientes/${maria?.id}`)).status).toBe(403);
     expect((await ana.get('/api/v1/farmacia/pacientes')).status).toBe(403);
     expect((await ana.get('/api/v1/farmacia/painel')).status).toBe(403);
+  });
+
+  it('deve trazer referência e indicação nos resultados (spec 002)', async () => {
+    const maria = await entrarComoPaciente(CPF.maria);
+    const lista = (await maria.get('/api/v1/me/atendimentos')).body.data as {
+      valorResultado: string;
+      exame: { nome: string };
+      indicacao: string | null;
+      referencia: { min: string; max: string } | null;
+    }[];
+    const indicacao = (nome: string, valor: string) =>
+      lista.find((r) => r.exame.nome === nome && r.valorResultado === valor)?.indicacao;
+
+    expect(indicacao('TSH', '2.90')).toBe('dentro');
+    expect(indicacao('TSH', '6.80')).toBe('acima');
+    expect(indicacao('Vitamina D', '24.0')).toBe('abaixo');
+    expect(lista[0]?.referencia).not.toBeNull();
   });
 
   it('o comprovante próprio mascara o CPF', async () => {

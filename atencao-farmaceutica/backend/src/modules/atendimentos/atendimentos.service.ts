@@ -6,6 +6,7 @@ import { NotFoundError } from '../../shared/errors/not-found-error.js';
 import { mascararCpf } from '../../shared/cpf.js';
 import { lojaAtual } from '../../shared/loja-atual.js';
 import { daColunaData } from '../../shared/tempo.js';
+import { compararComReferencia, referenciaParaResposta } from '../exames/referencia.js';
 import { MENSAGENS, validarResultado } from './atendimentos.regras.js';
 
 export type DadosAtendimento = {
@@ -57,6 +58,9 @@ export const resultadoParaPaciente = (a: AtendimentoCompleto) => ({
     unidade: a.exame.unidade,
     casasDecimais: a.exame.casasDecimais,
   },
+  // Spec 002: referência vigente do exame e a comparação (sem interpretação clínica).
+  referencia: referenciaParaResposta(a.exame),
+  indicacao: compararComReferencia(a.valorResultado, a.exame.referenciaMin, a.exame.referenciaMax),
 });
 
 /** Atendimento como o farmacêutico vê. */
@@ -194,6 +198,12 @@ export const atendimentosService = {
         exame: a.exame.nome,
         valorResultado: decimalParaTexto(a.valorResultado, a.exame.casasDecimais),
         unidade: a.exame.unidade,
+        referencia: referenciaParaResposta(a.exame),
+        indicacao: compararComReferencia(
+          a.valorResultado,
+          a.exame.referenciaMin,
+          a.exame.referenciaMax,
+        ),
         realizadoEm: a.realizadoEm.toISOString(),
         observacao: a.observacao,
       },

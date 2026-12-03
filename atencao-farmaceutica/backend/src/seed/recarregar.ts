@@ -26,6 +26,8 @@ const obrigatoria = (nome: string, minimo = 6) => {
   return valor;
 };
 
+type ChaveExame = 'tsh' | 'glic' | 'vitd';
+
 type PacienteSeed = {
   chave: string;
   nome: string;
@@ -84,23 +86,28 @@ const PACIENTES: PacienteSeed[] = [
   },
 ];
 
-/** [paciente, dias atrás, hora, resultado TSH] — atendimentos realizados. */
-const REALIZADOS: [string, number, string, string][] = [
-  ['maria', 170, '09:00', '6.80'],
-  ['maria', 120, '10:30', '5.20'],
-  ['maria', 75, '08:30', '4.10'],
-  ['maria', 20, '15:00', '3.60'],
-  ['maria', 0, '08:00', '2.90'],
-  ['jose', 160, '11:00', '8.40'],
-  ['jose', 100, '09:30', '6.10'],
-  ['jose', 25, '14:30', '4.50'],
-  ['jose', 10, '10:00', '3.80'],
-  ['ana', 140, '16:00', '1.85'],
-  ['ana', 28, '13:30', '2.10'],
-  ['ana', 5, '09:00', '1.95'],
-  ['pedro', 90, '17:00', '2.40'],
-  ['pedro', 15, '11:30', '2.70'],
-  ['lucia', 3, '10:30', '3.10'],
+/** [paciente, exame, dias atrás, hora, resultado] — atendimentos realizados. */
+const REALIZADOS: [string, ChaveExame, number, string, string][] = [
+  ['maria', 'tsh', 170, '09:00', '6.80'],
+  ['maria', 'tsh', 120, '10:30', '5.20'],
+  ['maria', 'tsh', 75, '08:30', '4.10'],
+  ['maria', 'tsh', 20, '15:00', '3.60'],
+  ['maria', 'tsh', 0, '08:00', '2.90'],
+  ['jose', 'tsh', 160, '11:00', '8.40'],
+  ['jose', 'tsh', 100, '09:30', '6.10'],
+  ['jose', 'tsh', 25, '14:30', '4.50'],
+  ['jose', 'tsh', 10, '10:00', '3.80'],
+  ['ana', 'tsh', 140, '16:00', '1.85'],
+  ['ana', 'tsh', 28, '13:30', '2.10'],
+  ['ana', 'tsh', 5, '09:00', '1.95'],
+  ['pedro', 'tsh', 90, '17:00', '2.40'],
+  ['pedro', 'tsh', 15, '11:30', '2.70'],
+  ['lucia', 'tsh', 3, '10:30', '3.10'],
+  // Spec 002: glicemia e vitamina D, com casos abaixo, dentro e acima da referência.
+  ['maria', 'vitd', 6, '14:00', '24.0'],
+  ['ana', 'glic', 6, '08:00', '92'],
+  ['jose', 'glic', 4, '08:30', '112'],
+  ['pedro', 'vitd', 2, '15:00', '34.5'],
 ];
 
 export const recarregarSeed = async () => {
@@ -151,12 +158,15 @@ export const recarregarSeed = async () => {
         faixaMin: '0.01',
         faixaMax: '100',
         precoPadrao: '40.00',
+        referenciaMin: '0.40',
+        referenciaMax: '4.50',
+        referenciaNota: 'Adultos',
         seloPreparo: 'Sem jejum',
         orientacao: 'Não é necessário jejum. Informe ao farmacêutico os medicamentos que você usa.',
         ativo: true,
       },
     });
-    await tx.exame.create({
+    const glicemia = await tx.exame.create({
       data: {
         nome: 'Glicemia capilar',
         categoria: 'Diabetes',
@@ -166,11 +176,39 @@ export const recarregarSeed = async () => {
         faixaMin: '20',
         faixaMax: '600',
         precoPadrao: '10.00',
+        referenciaMin: '70',
+        referenciaMax: '99',
+        referenciaNota: 'Adultos, em jejum',
         seloPreparo: 'Jejum de 8 horas',
         orientacao: 'Faça jejum de 8 horas antes do exame. Água é permitida.',
-        ativo: false,
+        ativo: true,
       },
     });
+    const vitaminaD = await tx.exame.create({
+      data: {
+        nome: 'Vitamina D',
+        categoria: 'Vitaminas',
+        descricao: 'Mede a vitamina D (25-OH) no sangue.',
+        unidade: 'ng/mL',
+        casasDecimais: 1,
+        faixaMin: '3',
+        faixaMax: '150',
+        precoPadrao: '60.00',
+        referenciaMin: '30',
+        referenciaMax: '100',
+        referenciaNota: 'Grupos de risco',
+        seloPreparo: 'Sem jejum',
+        orientacao:
+          'Não é necessário jejum. Informe ao farmacêutico se você toma suplemento de vitamina D.',
+        ativo: true,
+      },
+    });
+    // Valores de referência fictícios desta versão de teste (spec 002) — validar com farmacêutico.
+    const exames = {
+      tsh: { id: tsh.id, preco: '40.00' },
+      glic: { id: glicemia.id, preco: '10.00' },
+      vitd: { id: vitaminaD.id, preco: '60.00' },
+    };
 
     const farmaceutico = await tx.usuario.create({
       data: {
@@ -207,13 +245,13 @@ export const recarregarSeed = async () => {
       return valor;
     };
 
-    for (const [chave, diasAtras, hora, resultado] of REALIZADOS) {
+    for (const [chave, exame, diasAtras, hora, resultado] of REALIZADOS) {
       const data = somarDias(hoje, -diasAtras);
       const agendamento = await tx.agendamento.create({
         data: {
           lojaId: loja.id,
           pacienteId: id(chave),
-          exameId: tsh.id,
+          exameId: exames[exame].id,
           data: paraColunaData(data),
           hora,
           status: 'realizado',
@@ -223,12 +261,12 @@ export const recarregarSeed = async () => {
         data: {
           lojaId: loja.id,
           pacienteId: id(chave),
-          exameId: tsh.id,
+          exameId: exames[exame].id,
           agendamentoId: agendamento.id,
           farmaceuticoId: farmaceutico.id,
           valorResultado: resultado,
           realizadoEm: instanteDe(data, hora),
-          valorCobrado: '40.00',
+          valorCobrado: exames[exame].preco,
         },
       });
     }

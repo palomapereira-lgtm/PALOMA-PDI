@@ -75,6 +75,11 @@ model Exame {
   faixaMin      Decimal   @map("faixa_min") @db.Decimal(12, 4)
   faixaMax      Decimal   @map("faixa_max") @db.Decimal(12, 4)
   precoPadrao   Decimal   @map("preco_padrao") @db.Decimal(10, 2)
+  // Faixa de referência mostrada ao paciente (spec 002). Separada da faixa aceita
+  // para digitação (faixaMin/faixaMax). Os dois limites existem juntos ou nenhum.
+  referenciaMin  Decimal?  @map("referencia_min") @db.Decimal(12, 4)
+  referenciaMax  Decimal?  @map("referencia_max") @db.Decimal(12, 4)
+  referenciaNota String?   @map("referencia_nota")
   seloPreparo   String?   @map("selo_preparo")
   orientacao    String?
   ativo         Boolean   @default(true)

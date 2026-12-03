@@ -1,5 +1,6 @@
 import { prisma } from '../../shared/database/prisma.js';
 import { decimalParaTexto } from '../../shared/decimal.js';
+import { referenciaParaResposta } from './referencia.js';
 
 type ExameBanco = NonNullable<Awaited<ReturnType<typeof prisma.exame.findFirst>>>;
 
@@ -13,6 +14,7 @@ export const exameParaResposta = (e: ExameBanco) => ({
   faixaMin: decimalParaTexto(e.faixaMin, e.casasDecimais),
   faixaMax: decimalParaTexto(e.faixaMax, e.casasDecimais),
   precoPadrao: decimalParaTexto(e.precoPadrao),
+  referencia: referenciaParaResposta(e),
   seloPreparo: e.seloPreparo,
   orientacao: e.orientacao,
   ativo: e.ativo,

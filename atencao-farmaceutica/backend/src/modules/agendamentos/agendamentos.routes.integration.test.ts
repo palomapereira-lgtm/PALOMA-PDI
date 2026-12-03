@@ -57,7 +57,13 @@ describe('agendamento pelo paciente', () => {
   it('deve recusar domingo, horário fora da grade e exame inativo', async () => {
     const navegador = await entrarComoPaciente(CPF.maria);
     const tsh = await idDoTsh();
-    const glicemia = await prisma.exame.findFirst({ where: { nome: 'Glicemia capilar' } });
+    // Desde a spec 002 os três exames estão ativos: inativa a glicemia só neste teste.
+    const glicemia = await prisma.exame.update({
+      where: {
+        id: (await prisma.exame.findFirstOrThrow({ where: { nome: 'Glicemia capilar' } })).id,
+      },
+      data: { ativo: false },
+    });
     const { data } = await horarioLivreFuturo(navegador);
 
     const foraDaGrade = await navegador
@@ -78,8 +84,26 @@ describe('agendamento pelo paciente', () => {
   });
 
   it('não deve listar exame inativo para o paciente', async () => {
+    await prisma.exame.updateMany({ where: { nome: 'Glicemia capilar' }, data: { ativo: false } });
     const navegador = await entrarComoPaciente(CPF.maria);
     const exames = await navegador.get('/api/v1/me/exames');
-    expect(exames.body.data.map((e: { nome: string }) => e.nome)).toEqual(['TSH']);
+    expect(exames.body.data.map((e: { nome: string }) => e.nome)).toEqual(['TSH', 'Vitamina D']);
+  });
+
+  it('deve devolver os três exames com a referência (spec 002)', async () => {
+    await prepararBanco();
+    const navegador = await entrarComoPaciente(CPF.maria);
+    const exames = await navegador.get('/api/v1/me/exames');
+    const porNome = Object.fromEntries(
+      (exames.body.data as { nome: string; referencia: unknown }[]).map((e) => [
+        e.nome,
+        e.referencia,
+      ]),
+    );
+    expect(porNome).toEqual({
+      'Glicemia capilar': { min: '70', max: '99', nota: 'Adultos, em jejum' },
+      TSH: { min: '0.40', max: '4.50', nota: 'Adultos' },
+      'Vitamina D': { min: '30.0', max: '100.0', nota: 'Grupos de risco' },
+    });
   });
 });

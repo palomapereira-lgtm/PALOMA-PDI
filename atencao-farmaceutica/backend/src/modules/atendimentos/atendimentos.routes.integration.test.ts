@@ -96,7 +96,9 @@ describe('atendimento pelo farmacêutico', () => {
     const farmacia = await entrarComoFarmaceutico();
     const painel = await farmacia.get('/api/v1/farmacia/painel?periodo=30dias');
     expect(painel.status).toBe(200);
-    expect(painel.body.faturamento).toBe((Number(painel.body.examesRealizados) * 40).toFixed(2));
+    // 30 dias do seed: 8 TSH (R$ 40), 2 glicemias (R$ 10) e 2 vitaminas D (R$ 60).
+    expect(painel.body.examesRealizados).toBe(12);
+    expect(painel.body.faturamento).toBe('460.00');
 
     const repetido = await farmacia.post('/api/v1/farmacia/pacientes').send({
       nome: 'Outra Maria',
