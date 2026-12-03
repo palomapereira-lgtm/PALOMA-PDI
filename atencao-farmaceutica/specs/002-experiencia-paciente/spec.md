@@ -4,7 +4,7 @@
 
 **Criada em**: 2026-12-03
 
-**Status**: Aprovada (03/12/2026)
+**Status**: Aprovada (03/12/2026) e implementada
 
 **Pedido** (revisão com a gerente): "Cuidado especial com a experiência do usuário, com uma skill de UX e UI e uma tela mais atrativa nos elementos principais. Na visão do usuário: agendamento mais destacado; o 'big number' que mostra a ordem do processo de outra maneira e menos destacado; indicadores de referência do exame (ex.: TSH abaixo ou acima da referência); mais exames, como glicose e vitamina D. Depois evoluímos a visão do farmacêutico."
 

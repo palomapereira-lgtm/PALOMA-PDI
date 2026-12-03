@@ -10,9 +10,9 @@ export function FormCriarConta() {
 
   return (
     <>
-      <Card className="w-full rounded-2xl border-0 p-6">
-        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-          <h2 className="text-h3 text-foreground">Criar minha conta</h2>
+      <Card className="w-full rounded-2xl border-0 p-5 sm:p-6">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-4" aria-busy={isEnviando}>
+          <h2 className="text-h3 font-bold text-foreground">Criar minha conta</h2>
           <TextField
             label="Nome completo"
             autoComplete="name"
@@ -69,7 +69,7 @@ export function FormCriarConta() {
               {erro}
             </p>
           )}
-          <Button type="submit" className="w-full" disabled={isEnviando}>
+          <Button type="submit" size="lg" className="mt-1 w-full rounded-xl font-bold" disabled={isEnviando}>
             Criar conta
           </Button>
         </form>

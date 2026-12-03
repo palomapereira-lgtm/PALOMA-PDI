@@ -12,7 +12,7 @@ export function ListaMeusResultados() {
   const { data, isLoading, error, recarregar } = useMeusResultados();
   const [comprovanteAberto, setComprovanteAberto] = useState<string | null>(null);
 
-  if (isLoading) return <Carregando />;
+  if (isLoading) return <Carregando texto="Carregando seus resultados…" />;
   if (error) return <ErroAoCarregar mensagem={error} onTentarDeNovo={recarregar} />;
   if (!data || data.length === 0) {
     return <p className="text-body-sm text-muted-foreground">Seus resultados aparecem aqui depois do exame.</p>;
@@ -20,7 +20,7 @@ export function ListaMeusResultados() {
 
   return (
     <>
-      <ul className="flex flex-col gap-3">
+      <ul className="grid gap-3 md:grid-cols-2 md:gap-4">
         {data.map((resultado) => (
           <ResultadoItem key={resultado.id} resultado={resultado}>
             <Button

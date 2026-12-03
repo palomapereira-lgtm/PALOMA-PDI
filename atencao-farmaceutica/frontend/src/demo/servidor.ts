@@ -4,6 +4,7 @@
  * A sessão também fica só em memória (sem cookie).
  */
 import { MENSAGENS as MSG_RESULTADO, validarResultado } from './backend/atendimentos.regras';
+import { compararComReferencia, referenciaParaResposta } from './backend/referencia';
 import { cpfValido, mascararCpf, somenteDigitos } from './backend/cpf';
 import { diasDaJanela, horarioPermitido, horariosLivres, type Relogio } from './backend/horarios';
 import { criarLimiteTentativas } from './backend/limite-tentativas';
@@ -249,6 +250,7 @@ const exameParaResposta = (e: Exame) => ({
   faixaMin: e.faixaMin.toFixed(e.casasDecimais),
   faixaMax: e.faixaMax.toFixed(e.casasDecimais),
   precoPadrao: e.precoPadrao.toFixed(2),
+  referencia: referenciaParaResposta(e),
   seloPreparo: e.seloPreparo,
   orientacao: e.orientacao,
   ativo: e.ativo,
@@ -278,6 +280,9 @@ const resultadoParaPaciente = (a: Atendimento) => {
     realizadoEm: a.realizadoEm.toISOString(),
     valorResultado: a.valorResultado.toFixed(exame.casasDecimais),
     exame: { id: exame.id, nome: exame.nome, unidade: exame.unidade, casasDecimais: exame.casasDecimais },
+    // Spec 002: referência vigente do exame e a comparação (sem interpretação clínica).
+    referencia: referenciaParaResposta(exame),
+    indicacao: compararComReferencia(a.valorResultado, exame.referenciaMin, exame.referenciaMax),
   };
 };
 
@@ -404,6 +409,8 @@ const comprovante = (id: string, pacienteId?: string) => {
       exame: exame.nome,
       valorResultado: a.valorResultado.toFixed(exame.casasDecimais),
       unidade: exame.unidade,
+      referencia: referenciaParaResposta(exame),
+      indicacao: compararComReferencia(a.valorResultado, exame.referenciaMin, exame.referenciaMax),
       realizadoEm: a.realizadoEm.toISOString(),
       observacao: a.observacao,
     },

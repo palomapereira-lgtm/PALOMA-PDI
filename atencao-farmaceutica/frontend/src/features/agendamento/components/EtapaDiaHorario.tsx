@@ -45,16 +45,16 @@ export function EtapaDiaHorario({
 
   return (
     <section className="flex flex-col gap-4" aria-labelledby="etapa-dia-titulo">
-      <h2 id="etapa-dia-titulo" tabIndex={-1} className="text-h3 text-foreground outline-none">
+      <h2 id="etapa-dia-titulo" tabIndex={-1} className="text-h3 font-bold text-balance text-foreground outline-none">
         Escolha o dia e o horário{nomeExame ? ` · ${nomeExame}` : ""}
       </h2>
       {dias.data && <SeletorDia dias={dias.data} diaSelecionado={dia} onEscolher={onEscolherDia} />}
       <div aria-live="polite">{renderizarHorarios()}</div>
       <div className="flex gap-2">
-        <Button variant="secondary" className="flex-1" onClick={onVoltar}>
+        <Button variant="secondary" size="lg" className="flex-1 rounded-xl px-4" onClick={onVoltar}>
           Voltar
         </Button>
-        <Button className="flex-1" onClick={onContinuar} disabled={!canContinuar}>
+        <Button size="lg" className="flex-1 rounded-xl px-4 font-bold" onClick={onContinuar} disabled={!canContinuar}>
           Continuar
         </Button>
       </div>

@@ -19,7 +19,7 @@ export function GradeHorarios({ horarios, horaSelecionada, onEscolher }: GradeHo
               onClick={() => onEscolher(hora)}
               aria-pressed={isSelecionado}
               className={cn(
-                "min-h-11 w-full rounded-md border text-body font-medium",
+                "min-h-12 w-full rounded-xl border text-body font-medium tabular-nums transition-colors",
                 "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                 isSelecionado
                   ? "border-primary bg-primary text-primary-foreground"

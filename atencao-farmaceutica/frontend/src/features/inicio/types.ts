@@ -9,6 +9,7 @@ export type ExameDisponivel = {
   descricao: string | null;
   precoPadrao: string;
   seloPreparo: string | null;
+  referencia: { min: string; max: string; nota: string | null } | null;
 };
 
 /** Agendamento futuro (GET /api/v1/me/agendamentos). */

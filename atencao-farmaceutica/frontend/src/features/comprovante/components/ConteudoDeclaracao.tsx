@@ -1,7 +1,9 @@
 import { AvisoDiagnostico } from "@/components/layout/AvisoDiagnostico";
+import { ORIENTACAO_RESULTADO } from "@/components/layout/AvisoResultado";
 import { LogoBandeira } from "@/components/layout/LogoBandeira";
 import { Card } from "@/components/ui/Card";
 import { formatarData, formatarDataHora, formatarValor } from "@/lib/formato";
+import { ROTULO_INDICACAO, textoFaixa } from "@/lib/referencia";
 import { casasDoValor } from "../casasDoValor";
 import type { DadosComprovante } from "../types";
 import { LinhaDeclaracao } from "./LinhaDeclaracao";
@@ -15,6 +17,9 @@ type ConteudoDeclaracaoProps = {
 export function ConteudoDeclaracao({ dados, tituloId }: ConteudoDeclaracaoProps) {
   const { loja, paciente, servico, farmaceutico } = dados;
   const resultado = `${formatarValor(servico.valorResultado, casasDoValor(servico.valorResultado))} ${servico.unidade}`;
+  const referencia = servico.referencia
+    ? [textoFaixa(servico.referencia, servico.unidade), servico.referencia.nota].filter(Boolean).join(" · ")
+    : null;
 
   return (
     <Card className="flex flex-col gap-5 p-6 print:border-0 print:p-0 print:shadow-none">
@@ -45,6 +50,10 @@ export function ConteudoDeclaracao({ dados, tituloId }: ConteudoDeclaracaoProps)
           <LinhaDeclaracao rotulo="Serviço" valor={servico.descricao} />
           <LinhaDeclaracao rotulo="Exame" valor={servico.exame} />
           <LinhaDeclaracao rotulo="Resultado" valor={resultado} />
+          {referencia && <LinhaDeclaracao rotulo="Referência" valor={referencia} />}
+          {servico.indicacao && (
+            <LinhaDeclaracao rotulo="Indicação" valor={ROTULO_INDICACAO[servico.indicacao]} />
+          )}
           <LinhaDeclaracao rotulo="Data e hora da realização" valor={formatarDataHora(servico.realizadoEm)} />
           {servico.observacao && <LinhaDeclaracao rotulo="Observação" valor={servico.observacao} />}
         </dl>
@@ -58,7 +67,10 @@ export function ConteudoDeclaracao({ dados, tituloId }: ConteudoDeclaracaoProps)
         </dl>
       </section>
 
-      <AvisoDiagnostico className="border border-border py-3 text-center text-body-sm font-bold" />
+      <div className="flex flex-col gap-2">
+        <AvisoDiagnostico className="border border-border py-3 text-center text-body-sm font-bold" />
+        <p className="text-center text-body-sm font-bold text-foreground">{ORIENTACAO_RESULTADO}</p>
+      </div>
 
       <footer className="border-t border-border pt-3 text-center text-label text-muted-foreground">
         Versão de teste — dados fictícios · por Radar Saúde

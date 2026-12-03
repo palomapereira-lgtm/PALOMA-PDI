@@ -26,7 +26,7 @@ export function AreaPaciente({ children, onSair }: AreaPacienteProps) {
   return (
     <div className="flex min-h-[calc(100dvh-1.75rem)] flex-col">
       <header className="border-b border-border bg-card" data-nao-imprimir>
-        <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-3 px-4 py-2">
+        <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 py-2 md:px-6 md:py-3">
           <div className="flex min-w-0 flex-col md:flex-row md:items-center md:gap-3">
             {loja ? (
               <>
@@ -59,10 +59,10 @@ export function AreaPaciente({ children, onSair }: AreaPacienteProps) {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-5xl min-w-0 flex-1 px-4 pt-6 pb-24 md:pb-10">{children}</main>
+      <main className="mx-auto w-full max-w-6xl min-w-0 flex-1 px-4 pt-5 pb-24 md:px-6 md:pt-8 md:pb-12">{children}</main>
 
       <footer className="hidden border-t border-border bg-card md:block" data-nao-imprimir>
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-4 text-label text-muted-foreground">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-4 md:px-6 text-label text-muted-foreground">
           <span>{loja ? `${loja.bandeira.nome} · ${loja.nome} · ${enderecoDaLoja(loja)}` : ""}</span>
           <span>Versão de teste — dados fictícios · por Radar Saúde</span>
         </div>

@@ -44,8 +44,18 @@
   --color-sidebar-accent: #e4f2ff;
   --color-sidebar-border: #c1c7d0;
 
+  /* Faixa de referência do resultado (spec 002, guia de UX/UI §3). Nunca vermelho. */
+  --color-ref-dentro: #e3f6ec;
+  --color-ref-dentro-foreground: #1d7a4a;
+  --color-ref-fora: #fff1d6;
+  --color-ref-fora-foreground: #8a5a00;
+  /* Faixa de referência desenhada na barra do resultado */
+  --color-ref-faixa: #bfe8d1;
+
   /* Sombra dos cartões (card-surface do Lovable) */
   --shadow-card: 0 2px 4px -1px rgb(182 190 204 / 75%);
+  /* Sombra do botão branco sobre o bloco azul de destaque */
+  --shadow-destaque: 0 6px 16px rgb(0 40 100 / 25%);
 
   /* Escala de texto do Radar */
   --text-h1: 2rem;

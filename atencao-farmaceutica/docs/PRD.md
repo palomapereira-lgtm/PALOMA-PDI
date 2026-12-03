@@ -2,8 +2,8 @@
 
 > **Status**: Em evolução
 > **Responsável**: Paloma Pereira (PO Sênior, Farmarcas)
-> **Última revisão**: 2026-12-02
-> **Versão do produto**: 0.1.0 (rodando no ambiente local com dados fictícios; o protótipo segue no Lovable)
+> **Última revisão**: 2026-12-03
+> **Versão do produto**: 0.2.0 (rodando no ambiente local com dados fictícios; o protótipo segue no Lovable)
 
 ## 1. Problema
 A farmácia oferece exames rápidos (como o TSH, da tireoide), mas o agendamento, o registro do resultado e o acompanhamento do paciente acontecem de forma solta: o paciente não tem onde marcar horário nem ver seu histórico, e o dono da loja não enxerga quanto o serviço gera. Além disso, a RDC 786/2023 exige avisos e uma declaração do serviço farmacêutico para cada atendimento.
@@ -60,7 +60,7 @@ Dar à farmácia um app simples para o ciclo completo do exame — o paciente ag
 | Pacientes e ficha | No ar (local) | [funcional/pacientes.md](funcional/pacientes.md) | `specs/001-paridade-lovable/` |
 | Painel | No ar (local) | [funcional/painel.md](funcional/painel.md) | `specs/001-paridade-lovable/` |
 | Divulgar | No ar (local) | [funcional/divulgar.md](funcional/divulgar.md) | `specs/001-paridade-lovable/` |
-| Experiência do paciente: agendar em destaque, resultado com referência, glicemia e vitamina D | Planejada | — | `specs/002-experiencia-paciente/` |
+| Experiência do paciente: agendar em destaque, resultado com referência, glicemia e vitamina D | No ar (local e link de demonstração) | [funcional/agendamento.md](funcional/agendamento.md), [funcional/resultados-e-declaracao.md](funcional/resultados-e-declaracao.md) | `specs/002-experiencia-paciente/` |
 
 ## 8. Perguntas em aberto
 - [ ] Valores de referência de TSH, glicemia e vitamina D validados com farmacêutico ou laboratório.

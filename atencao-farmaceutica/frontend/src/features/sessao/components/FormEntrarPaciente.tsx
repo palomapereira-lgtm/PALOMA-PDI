@@ -10,9 +10,9 @@ export function FormEntrarPaciente() {
 
   return (
     <>
-      <Card className="w-full rounded-2xl border-0 p-6">
-        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-          <h2 className="text-h3 text-foreground">Entrar na sua conta</h2>
+      <Card className="w-full rounded-2xl border-0 p-5 sm:p-6">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-4" aria-busy={isEnviando}>
+          <h2 className="text-h3 font-bold text-foreground">Entrar na sua conta</h2>
           <TextField
             label="CPF"
             inputMode="numeric"
@@ -35,7 +35,7 @@ export function FormEntrarPaciente() {
               {erro}
             </p>
           )}
-          <Button type="submit" className="w-full" disabled={isEnviando}>
+          <Button type="submit" size="lg" className="mt-1 w-full rounded-xl font-bold" disabled={isEnviando}>
             Entrar
           </Button>
         </form>

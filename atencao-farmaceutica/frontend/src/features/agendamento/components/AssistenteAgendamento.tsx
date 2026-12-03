@@ -35,11 +35,11 @@ export function AssistenteAgendamento({ exameInicial }: AssistenteAgendamentoPro
 
   const { etapa, exame, dia, hora } = assistente;
   return (
-    <div ref={raizRef} className="mx-auto flex w-full max-w-2xl flex-col gap-5">
-      <h1 className="text-h2 text-foreground">Agendar exame</h1>
+    <div ref={raizRef} className="mx-auto flex w-full max-w-3xl flex-col gap-6">
+      <h1 className="text-h2 font-bold text-foreground md:text-h1 md:font-bold">Agendar exame</h1>
       <IndicadorEtapas etapa={etapa} />
       {assistente.erro && (
-        <p role="alert" className="rounded-md bg-warning px-3 py-2 text-body-sm text-warning-foreground">
+        <p role="alert" className="rounded-xl bg-warning px-3 py-2 text-body-sm text-warning-foreground">
           {assistente.erro}
         </p>
       )}

@@ -20,9 +20,9 @@ export function AgendamentoConcluido({ agendamento, unidade, endereco }: Agendam
 
   const { exame, data, hora } = agendamento;
   return (
-    <Card className="mx-auto flex w-full max-w-md flex-col items-center gap-4 p-6 text-center">
+    <Card className="mx-auto flex w-full max-w-md flex-col items-center gap-4 rounded-2xl p-6 text-center">
       <CheckCircle2 className="size-12 text-brand" aria-hidden />
-      <h1 ref={tituloRef} tabIndex={-1} className="text-h2 text-foreground outline-none">
+      <h1 ref={tituloRef} tabIndex={-1} className="text-h2 font-bold text-foreground outline-none">
         Exame agendado!
       </h1>
       <p className="text-body text-foreground">
@@ -32,9 +32,9 @@ export function AgendamentoConcluido({ agendamento, unidade, endereco }: Agendam
         {unidade} · {endereco}
       </p>
       {exame.orientacao && (
-        <p className="rounded-md bg-muted px-3 py-2 text-body-sm text-muted-foreground">{exame.orientacao}</p>
+        <p className="rounded-xl bg-secondary px-3 py-2 text-body-sm text-foreground">{exame.orientacao}</p>
       )}
-      <ButtonLink to="/inicio" className="w-full">
+      <ButtonLink to="/inicio" size="lg" className="w-full rounded-xl font-bold">
         Voltar ao início
       </ButtonLink>
     </Card>

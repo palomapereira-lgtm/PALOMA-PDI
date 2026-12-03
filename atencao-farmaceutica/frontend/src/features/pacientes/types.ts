@@ -1,4 +1,5 @@
 import type { StatusAgendamento } from "@/components/ui/StatusBadge";
+import type { Indicacao, Referencia } from "@/lib/referencia";
 
 /** Paciente como vem da API da farmácia (CPF e celular só com dígitos). */
 export type Paciente = {
@@ -34,6 +35,9 @@ export type AtendimentoDaFicha = {
   pacienteId: string;
   agendamentoId: string | null;
   exame: { id: string; nome: string; unidade: string; casasDecimais: number };
+  /** Spec 002: referência vigente do exame e a comparação (null = exame sem referência). */
+  referencia: Referencia | null;
+  indicacao: Indicacao | null;
 };
 
 export type SerieDeExame = {

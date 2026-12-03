@@ -1,6 +1,7 @@
 /**
  * Banco em memória do modo demonstração. Mesmo seed de backend/src/seed/recarregar.ts,
  * com datas relativas a hoje (Brasília). Some ao recarregar a página — de propósito.
+ * Spec 002: TSH, Glicemia capilar e Vitamina D ativos, com faixa de referência.
  * Diferenças: bandeira fictícia sem logo, código de cadastro e senhas só de demonstração.
  */
 import { diaDaSemana, hojeEmBrasilia, instanteDe, somarDias } from './backend/tempo';
@@ -41,6 +42,9 @@ export type Exame = {
   faixaMin: number;
   faixaMax: number;
   precoPadrao: number;
+  referenciaMin: number | null;
+  referenciaMax: number | null;
+  referenciaNota: string | null;
   seloPreparo: string;
   orientacao: string;
   ativo: boolean;
@@ -118,23 +122,30 @@ const PACIENTES: PacienteSeed[] = [
   { chave: 'lucia', nome: 'Lúcia Ferreira', cpf: '39053344705', nascimento: '1974-01-30', celular: null, cronico: false, temConta: false },
 ];
 
-/** [paciente, dias atrás, hora, resultado TSH] — atendimentos realizados. */
-const REALIZADOS: [string, number, string, number][] = [
-  ['maria', 170, '09:00', 6.8],
-  ['maria', 120, '10:30', 5.2],
-  ['maria', 75, '08:30', 4.1],
-  ['maria', 20, '15:00', 3.6],
-  ['maria', 0, '08:00', 2.9],
-  ['jose', 160, '11:00', 8.4],
-  ['jose', 100, '09:30', 6.1],
-  ['jose', 25, '14:30', 4.5],
-  ['jose', 10, '10:00', 3.8],
-  ['ana', 140, '16:00', 1.85],
-  ['ana', 28, '13:30', 2.1],
-  ['ana', 5, '09:00', 1.95],
-  ['pedro', 90, '17:00', 2.4],
-  ['pedro', 15, '11:30', 2.7],
-  ['lucia', 3, '10:30', 3.1],
+type ChaveExame = 'tsh' | 'glic' | 'vitd';
+
+/** [paciente, exame, dias atrás, hora, resultado] — atendimentos realizados. */
+const REALIZADOS: [string, ChaveExame, number, string, number][] = [
+  ['maria', 'tsh', 170, '09:00', 6.8],
+  ['maria', 'tsh', 120, '10:30', 5.2],
+  ['maria', 'tsh', 75, '08:30', 4.1],
+  ['maria', 'tsh', 20, '15:00', 3.6],
+  ['maria', 'tsh', 0, '08:00', 2.9],
+  ['jose', 'tsh', 160, '11:00', 8.4],
+  ['jose', 'tsh', 100, '09:30', 6.1],
+  ['jose', 'tsh', 25, '14:30', 4.5],
+  ['jose', 'tsh', 10, '10:00', 3.8],
+  ['ana', 'tsh', 140, '16:00', 1.85],
+  ['ana', 'tsh', 28, '13:30', 2.1],
+  ['ana', 'tsh', 5, '09:00', 1.95],
+  ['pedro', 'tsh', 90, '17:00', 2.4],
+  ['pedro', 'tsh', 15, '11:30', 2.7],
+  ['lucia', 'tsh', 3, '10:30', 3.1],
+  // Spec 002: glicemia e vitamina D, com casos abaixo, dentro e acima da referência.
+  ['maria', 'vitd', 6, '14:00', 24.0],
+  ['ana', 'glic', 6, '08:00', 92],
+  ['jose', 'glic', 4, '08:30', 112],
+  ['pedro', 'vitd', 2, '15:00', 34.5],
 ];
 
 export const criarBanco = (agora: Date = new Date()): Banco => {
@@ -162,6 +173,9 @@ export const criarBanco = (agora: Date = new Date()): Banco => {
     faixaMin: 0.01,
     faixaMax: 100,
     precoPadrao: 40,
+    referenciaMin: 0.4,
+    referenciaMax: 4.5,
+    referenciaNota: 'Adultos',
     seloPreparo: 'Sem jejum',
     orientacao: 'Não é necessário jejum. Informe ao farmacêutico os medicamentos que você usa.',
     ativo: true,
@@ -177,11 +191,34 @@ export const criarBanco = (agora: Date = new Date()): Banco => {
     faixaMin: 20,
     faixaMax: 600,
     precoPadrao: 10,
+    referenciaMin: 70,
+    referenciaMax: 99,
+    referenciaNota: 'Adultos, em jejum',
     seloPreparo: 'Jejum de 8 horas',
     orientacao: 'Faça jejum de 8 horas antes do exame. Água é permitida.',
-    ativo: false,
+    ativo: true,
     deletedAt: null,
   };
+  const vitaminaD: Exame = {
+    id: novoId(),
+    nome: 'Vitamina D',
+    categoria: 'Vitaminas',
+    descricao: 'Mede a vitamina D (25-OH) no sangue.',
+    unidade: 'ng/mL',
+    casasDecimais: 1,
+    faixaMin: 3,
+    faixaMax: 150,
+    precoPadrao: 60,
+    referenciaMin: 30,
+    referenciaMax: 100,
+    referenciaNota: 'Grupos de risco',
+    seloPreparo: 'Sem jejum',
+    orientacao: 'Não é necessário jejum. Informe ao farmacêutico se você toma suplemento de vitamina D.',
+    ativo: true,
+    deletedAt: null,
+  };
+  // Valores de referência fictícios desta versão de teste (spec 002) — validar com farmacêutico.
+  const exames: Record<ChaveExame, Exame> = { tsh, glic: glicemia, vitd: vitaminaD };
 
   const farmaceutico: Usuario = {
     id: novoId(),
@@ -210,13 +247,14 @@ export const criarBanco = (agora: Date = new Date()): Banco => {
 
   const agendamentos: Agendamento[] = [];
   const atendimentos: Atendimento[] = [];
-  for (const [chave, diasAtras, hora, resultado] of REALIZADOS) {
+  for (const [chave, chaveExame, diasAtras, hora, resultado] of REALIZADOS) {
+    const exame = exames[chaveExame];
     const data = somarDias(hoje, -diasAtras);
     const agendamento: Agendamento = {
       id: novoId(),
       lojaId: loja.id,
       pacienteId: id(chave),
-      exameId: tsh.id,
+      exameId: exame.id,
       data,
       hora,
       status: 'realizado',
@@ -228,12 +266,12 @@ export const criarBanco = (agora: Date = new Date()): Banco => {
       id: novoId(),
       lojaId: loja.id,
       pacienteId: id(chave),
-      exameId: tsh.id,
+      exameId: exame.id,
       agendamentoId: agendamento.id,
       farmaceuticoId: farmaceutico.id,
       valorResultado: resultado,
       realizadoEm: instanteDe(data, hora),
-      valorCobrado: 40,
+      valorCobrado: exame.precoPadrao,
       observacao: null,
       deletedAt: null,
     });
@@ -265,5 +303,5 @@ export const criarBanco = (agora: Date = new Date()): Banco => {
     });
   }
 
-  return { loja, usuarios, pacientes, exames: [tsh, glicemia], agendamentos, atendimentos };
+  return { loja, usuarios, pacientes, exames: [tsh, glicemia, vitaminaD], agendamentos, atendimentos };
 };

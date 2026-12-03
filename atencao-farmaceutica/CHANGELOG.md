@@ -5,6 +5,18 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 
 ## [Não lançado]
 
+## [0.2.0] — 2026-12-03
+
+### Adicionado
+- Resultado de exame com a faixa de referência: selo "Abaixo", "Dentro" ou "Acima da referência" e barra com o ponto do valor, no Início, em Meus resultados e na Declaração (spec 002-experiencia-paciente).
+- Novos exames para agendar: Glicemia capilar e Vitamina D, além do TSH (spec 002-experiencia-paciente).
+- Guia de UX/UI do projeto, com checklist, usado em todas as telas (spec 002-experiencia-paciente).
+- Link de demonstração navegável, sem instalar nada, com dados fictícios.
+
+### Alterado
+- Início do paciente: o agendamento virou o destaque da tela, com o próximo exame junto; o "Como funciona" ficou discreto, sem números grandes (spec 002-experiencia-paciente).
+- Acabamento das telas Entrar, Criar conta, Agendar e Meus resultados (spec 002-experiencia-paciente).
+
 ## [0.1.0] — 2026-12-02
 
 Primeira versão no padrão Golden Path, igual ao protótipo do Lovable (spec 001-paridade-lovable). Roda no ambiente local com dados fictícios.

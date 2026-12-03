@@ -1,3 +1,5 @@
+import type { Indicacao, Referencia } from "@/lib/referencia";
+
 /** Quem abre a Declaração: define qual endpoint é usado. */
 export type OrigemComprovante = "paciente" | "farmacia";
 
@@ -10,6 +12,9 @@ export type DadosComprovante = {
     exame: string;
     valorResultado: string;
     unidade: string;
+    /** Spec 002: referência vigente do exame e a comparação (null = exame sem referência). */
+    referencia: Referencia | null;
+    indicacao: Indicacao | null;
     realizadoEm: string;
     observacao: string | null;
   };

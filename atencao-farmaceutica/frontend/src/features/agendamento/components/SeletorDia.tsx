@@ -22,7 +22,7 @@ export function SeletorDia({ dias, diaSelecionado, onEscolher }: SeletorDiaProps
               aria-pressed={isSelecionado}
               aria-label={`${diaSemanaLongo(data)}, ${formatarData(data)}`}
               className={cn(
-                "flex min-h-14 w-16 flex-col items-center justify-center rounded-lg border text-body-sm",
+                "flex min-h-16 w-16 flex-col items-center justify-center rounded-xl border text-body-sm tabular-nums transition-colors",
                 "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                 isSelecionado
                   ? "border-primary bg-primary text-primary-foreground"

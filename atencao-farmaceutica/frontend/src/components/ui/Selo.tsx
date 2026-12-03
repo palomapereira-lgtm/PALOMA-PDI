@@ -5,6 +5,8 @@ const variantesSelo = {
   info: "bg-secondary text-secondary-foreground",
   neutro: "bg-muted text-muted-foreground",
   alerta: "bg-warning text-warning-foreground",
+  /** Etiqueta de apoio (ex.: passos do "Como funciona"). */
+  contorno: "border border-border bg-card text-muted-foreground",
 } as const;
 
 type SeloProps = {

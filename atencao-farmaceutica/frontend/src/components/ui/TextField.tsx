@@ -29,7 +29,7 @@ export function TextField({ label, id, hint, error, className, ...rest }: TextFi
         aria-invalid={error ? true : undefined}
         aria-describedby={descritoPor}
         className={cn(
-          "min-h-11 w-full min-w-0 rounded-md border border-input bg-card px-3 text-body text-foreground",
+          "min-h-12 w-full min-w-0 rounded-lg border border-input bg-card px-3 text-body text-foreground",
           "placeholder:text-subtle-foreground",
           "outline-none focus:border-primary focus:ring-2 focus:ring-highlight",
           "disabled:cursor-not-allowed disabled:bg-muted",

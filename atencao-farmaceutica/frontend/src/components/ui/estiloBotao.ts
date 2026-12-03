@@ -7,12 +7,16 @@ export const variantesBotao = {
   outline: "border border-border bg-card text-muted-foreground hover:bg-muted",
   ghost: "text-muted-foreground hover:bg-muted",
   destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
+  /** Botão branco sobre o bloco azul de destaque (Início). */
+  inverso: "bg-card text-brand shadow-destaque hover:bg-secondary focus-visible:ring-card focus-visible:ring-offset-brand",
 } as const;
 
 export const tamanhosBotao = {
   sm: "min-h-11 gap-2 px-3 text-body-sm",
   md: "min-h-11 gap-2 px-4 text-body",
   lg: "min-h-12 gap-2 px-6 text-body",
+  /** Ação principal da tela (52 px). */
+  xl: "min-h-13 gap-2 rounded-xl px-6 text-lg font-bold",
   icon: "size-11 shrink-0",
 } as const;
 
