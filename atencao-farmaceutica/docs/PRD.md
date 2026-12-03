@@ -33,7 +33,7 @@ Dar à farmácia um app simples para o ciclo completo do exame — o paciente ag
 - Várias lojas e várias bandeiras — o modelo já prevê, mas fica para a v2.
 - Recuperação de senha, lembretes por WhatsApp/SMS, cancelamento/remarcação pelo paciente.
 - Integração com CRM Radar, ERP ou PDV.
-- Interpretação clínica do resultado (faixa de referência, "normal/alterado").
+- Interpretação clínica do resultado ("normal/alterado", diagnóstico). A partir da spec 002 o app mostra só se o valor está abaixo, dentro ou acima da faixa de referência.
 - Publicação na AWS — depende das decisões do time de tecnologia [A CONFIRMAR].
 
 ## 5. Como medimos sucesso
@@ -60,8 +60,10 @@ Dar à farmácia um app simples para o ciclo completo do exame — o paciente ag
 | Pacientes e ficha | No ar (local) | [funcional/pacientes.md](funcional/pacientes.md) | `specs/001-paridade-lovable/` |
 | Painel | No ar (local) | [funcional/painel.md](funcional/painel.md) | `specs/001-paridade-lovable/` |
 | Divulgar | No ar (local) | [funcional/divulgar.md](funcional/divulgar.md) | `specs/001-paridade-lovable/` |
+| Experiência do paciente: agendar em destaque, resultado com referência, glicemia e vitamina D | Planejada | — | `specs/002-experiencia-paciente/` |
 
 ## 8. Perguntas em aberto
+- [ ] Valores de referência de TSH, glicemia e vitamina D validados com farmacêutico ou laboratório.
 - [x] Nome nas telas: continua "Radar Saúde" (decidido em 02/12/2026).
 - [ ] Lista de ajustes do Pedido C (testes da v1).
 - [ ] Texto de orientação de preparo e preço fictício validados com farmacêutico.

@@ -2,6 +2,7 @@ import QRCode from "qrcode";
 import { useCallback, useEffect, useState } from "react";
 import { useToast } from "@/components/ui/toastContexto";
 import { api, mensagemDeErro } from "@/lib/api";
+import { AVISO_ACAO_DESATIVADA, LINK_DEMO, MODO_DEMO } from "@/lib/modoDemo";
 import { textoDivulgacao } from "../textoDivulgacao";
 import type { ExameDoCartaz, LojaDaFarmacia } from "../types";
 
@@ -34,7 +35,7 @@ export function useDivulgar() {
   const [error, setError] = useState<string | null>(null);
   const [tentativa, setTentativa] = useState(0);
   const [qrCode, setQrCode] = useState("");
-  const link = `${window.location.origin}/`;
+  const link = MODO_DEMO ? LINK_DEMO : `${window.location.origin}/`;
 
   useEffect(() => {
     const controle = new AbortController();
@@ -71,6 +72,10 @@ export function useDivulgar() {
   const texto = loja ? textoDivulgacao(loja.bandeira.nome, link, loja.codigoCadastro) : "";
 
   async function copiar(conteudo: string, aviso: string) {
+    if (MODO_DEMO) {
+      mostrar(AVISO_ACAO_DESATIVADA, "info");
+      return;
+    }
     try {
       await copiarParaAreaDeTransferencia(conteudo);
       mostrar(aviso);
@@ -81,6 +86,10 @@ export function useDivulgar() {
 
   function baixarQrCode() {
     if (!qrCode) return;
+    if (MODO_DEMO) {
+      mostrar(AVISO_ACAO_DESATIVADA, "info");
+      return;
+    }
     const ancora = document.createElement("a");
     ancora.href = qrCode;
     ancora.download = NOME_ARQUIVO_QR;
@@ -99,6 +108,6 @@ export function useDivulgar() {
     copiarLink: () => void copiar(link, "Link copiado."),
     copiarTexto: () => void copiar(texto, "Texto copiado."),
     baixarQrCode,
-    imprimirCartaz: () => window.print(),
+    imprimirCartaz: () => (MODO_DEMO ? mostrar(AVISO_ACAO_DESATIVADA, "info") : window.print()),
   };
 }

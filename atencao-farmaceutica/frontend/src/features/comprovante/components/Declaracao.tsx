@@ -3,6 +3,8 @@ import { useEffect, useId, useRef, type KeyboardEvent } from "react";
 import { createPortal } from "react-dom";
 import { Button } from "@/components/ui/Button";
 import { Carregando } from "@/components/ui/Carregando";
+import { useToast } from "@/components/ui/toastContexto";
+import { AVISO_ACAO_DESATIVADA, MODO_DEMO } from "@/lib/modoDemo";
 import { useComprovante } from "../hooks/useComprovante";
 import type { OrigemComprovante } from "../types";
 import { ConteudoDeclaracao } from "./ConteudoDeclaracao";
@@ -24,6 +26,7 @@ export function Declaracao({ origem, atendimentoId, onFechar }: DeclaracaoProps)
   const { data, isLoading, error, isNaoEncontrado, recarregar } = useComprovante(origem, atendimentoId);
   const caixaRef = useRef<HTMLDivElement>(null);
   const tituloId = useId();
+  const { mostrar } = useToast();
 
   useEffect(() => {
     const anterior = document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -89,7 +92,7 @@ export function Declaracao({ origem, atendimentoId, onFechar }: DeclaracaoProps)
     >
       <div className="mx-auto flex w-full max-w-[210mm] flex-col gap-4 p-4 md:p-8 print:max-w-none print:p-0">
         <div className="flex flex-wrap justify-end gap-2" data-nao-imprimir>
-          <Button size="sm" onClick={() => window.print()} disabled={!data}>
+          <Button size="sm" onClick={() => (MODO_DEMO ? mostrar(AVISO_ACAO_DESATIVADA, "info") : window.print())} disabled={!data}>
             <Printer className="size-4" aria-hidden />
             Imprimir / salvar PDF
           </Button>
